@@ -53,7 +53,7 @@ int main()
 VM에 접속하면 다음과 같이 문자열을 입력받고 끝난다.
 
 ```bash
-$ nc host3.dreamhack.games 17853
+$ nc host3.dreamhack.games 21895
 Center name: test
 ```
 
