@@ -13,7 +13,7 @@ IP를 확인할 필요가 없습니다! 혹시 다른 명령어는 못쓰나요?
 
 ## 초기 분석
 
-아래와 같이 cmd_center.c라는 코드가 주어졌다.
+아래와 같이 `cmd_center.c`라는 코드가 주어졌다.
 
 ```c
 #include <stdlib.h>
@@ -61,13 +61,13 @@ Center name: test
 
 코드 동작 과정이 다음과 같다.
 
-- (1) `center_name` 에 100바이트 만큼 입력 받는다
-- (2) `cmd_ip` 의 첫 8바이트가 "ifconfig" 인지 확인한다.
-- (3) (2)를 만족하면 `cmd_ip` 를 `system`으로 실행, 만족하지 않으면 오류 메시지 출력 후 종료
+- (1) `center_name`에 100바이트 만큼 입력 받는다
+- (2) `cmd_ip`의 첫 8바이트가 "ifconfig" 인지 확인한다.
+- (3) (2)를 만족하면 `cmd_ip`를 `system`으로 실행, 만족하지 않으면 오류 메시지 출력 후 종료
 
-따라서 `system`을 통해 명령을 실행하거나 쉘을 얻기 위해서는, `center_name`을 이용하여 `cmd_ip`를 `ifconfig;[명령]`으로 바꿔야한다.
+따라서 `system`을 통해 명령을 실행하거나 셸을 얻기 위해서는, `center_name`을 이용하여 `cmd_ip`를 `ifconfig;[명령]`으로 바꿔야 한다.
 
-여기서 `center_name` 크기가 24바이트 인데 100바이트를 입력받으므로, 만약 `cmd_ip`가 `center_name` 근처에 있다면, BOF를 통해 내용을 덮어쓸 수 있음을 떠올릴 수 있다 (SFP, RET를 덮어쓸 수도 있지만, 아래의 결과를 통해 덮어쓸 수 있는 공간이 크지 않아서 불가능하다).
+여기서 `center_name` 크기가 24바이트인데 100바이트를 입력받으므로, 만약 `cmd_ip`가 `center_name` 근처에 있다면, BOF를 통해 내용을 덮어쓸 수 있음을 떠올릴 수 있다 (SFP, RET를 덮어쓸 수도 있지만, 아래의 결과를 통해 덮어쓸 수 있는 공간이 크지 않아서 불가능하다).
 
 gdb로 main을 disassemble 하면 다음과 같다.
 
@@ -117,7 +117,7 @@ Dump of assembler code for function main:
 End of assembler dump.
 ```
 
-`center_name`은 `[rbp-0x130]`, `cmd_ip`는 `[rbp-0x110]`이고, 0x20 만큰 아무 문자열로 채우고, 그 다음을 `ifconfig;/bin/sh`로 `cmd_ip`를 덮어쓰면 if문의 조건을 통과하고 `/bin/sh`도 실행하여 쉘을 획득할 수 있다.
+`center_name`은 `[rbp-0x130]`, `cmd_ip`는 `[rbp-0x110]`이고, 0x20 만큼 아무 문자열로 채우고, 그다음을 `ifconfig;/bin/sh`로 `cmd_ip`를 덮어쓰면 if 문의 조건을 통과하고 `/bin/sh`도 실행하여 셸을 획득할 수 있다.
 
 ```python
 from pwn import *
