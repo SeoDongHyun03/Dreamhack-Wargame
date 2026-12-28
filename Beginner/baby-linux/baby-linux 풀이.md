@@ -17,7 +17,7 @@ flag.txt 파일을 찾아 출력하여 플래그를 획득하세요!
 
 ## 초기 분석
 
-app.py 는 다음과 같다.
+`app.py` 는 다음과 같다.
 
 ```python
 #!/usr/bin/env python3
@@ -52,17 +52,17 @@ VM에 접속하면 아래와 같은 페이지가 나온다.
 
 <img src="1.png">
 
-리눅스 명령을 입력하면, Result 에 결과가 나온다.
+리눅스 명령을 입력하면, Result에 결과가 나온다.
 
 <img src="2.png">
 
-그리고 입력값에 "flag" 가 포함되어있으면 Result 에 No! 가 나온다.
+그리고 입력값에 "flag"가 포함되어있으면 Result에 No! 가 나온다.
 
 <img src="3.png">
 
 ## 풀이 과정
 
-현재 디렉터리에 있는 hint.txt 를 열면 flag의 위치를 알 수 있다.
+현재 디렉터리에 있는 hint.txt를 열면 flag의 위치를 알 수 있다.
 
 <img src="4.png">
 
@@ -70,7 +70,7 @@ VM에 접속하면 아래와 같은 페이지가 나온다.
 
 <img src="5.png">
 
-코드에서 "flag"를 예외처리하고 있기 때문애 와일드카드를 이용해 우회하였다.
+코드에서 "flag"를 예외처리하고 있기 때문에 와일드카드를 이용해 우회하였다.
 
 ```bash
 cat dream/hack/hello/f*
