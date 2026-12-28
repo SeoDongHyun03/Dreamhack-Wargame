@@ -6,13 +6,13 @@
 | 문제 링크 | [Exercise: Welcome-Beginners](https://dreamhack.io/wargame/challenges/812) |
 | 난이도 | Sprout |
 
-# 문제
+## 문제
 
 Wargame 실습을 위한 문제입니다. "Dreamhack"을 입력하여 플래그를 획득하세요!
 
 플래그의 형식은 DH{...} 입니다.
 
-# 초기 분석
+## 초기 분석
 
 chall.c 는 다음과 같다.
 
@@ -66,7 +66,7 @@ $ nc host3.dreamhack.games 22642
 Enter "Dreamhack" : 
 ```
 
-# 풀이 과정
+## 풀이 과정
 
 `Dreamhack` 을 입력하면 플래그를 얻을 수 있다.
 
