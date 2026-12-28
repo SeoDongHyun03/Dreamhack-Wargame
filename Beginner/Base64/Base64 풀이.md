@@ -12,7 +12,7 @@
 
 ## 초기 분석
 
-flag.txt 에 다음과 같은 문자열이 있다.
+flag.txt에 다음과 같은 문자열이 있다.
 
 ```plaintext
 REh7NDRkZjQzYjhkOWY1NDdkNjIxMTA5MzM5OTRhNmJjMjZ9
