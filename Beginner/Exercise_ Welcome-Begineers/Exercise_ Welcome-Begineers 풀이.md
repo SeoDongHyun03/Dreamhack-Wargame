@@ -14,7 +14,7 @@ Wargame 실습을 위한 문제입니다. "Dreamhack"을 입력하여 플래그�
 
 ## 초기 분석
 
-chall.c 는 다음과 같다.
+`chall.c`는 다음과 같다.
 
 ```c
 // Name: chall.c
@@ -68,7 +68,7 @@ Enter "Dreamhack" :
 
 ## 풀이 과정
 
-`Dreamhack` 을 입력하면 플래그를 얻을 수 있다.
+`Dreamhack`을 입력하면 플래그를 얻을 수 있다.
 
 ```bash
 $ nc host3.dreamhack.games 22642
